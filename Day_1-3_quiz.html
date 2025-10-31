@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stunning HTML Fundamentals Quiz</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
+    <style>
+        /* --- General Styling and Colors --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6; /* Light gray-green background */
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .container {
+            width: 100%;
+            max-width: 900px;
+            padding: 30px;
+            background-color: #ffffff;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+        }
+        h1 {
+            color: #007bff; /* Primary blue for title */
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #28a745; /* Green for section titles */
+            margin-top: 30px;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed #ccc;
+        }
+
+        /* --- Question Card Styling --- */
+        .question-card {
+            background-color: #e9ecef; /* Lighter background for the card */
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #007bff;
+        }
+        .question-text {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        /* --- Option Styling --- */
+        .options-group label {
+            display: block;
+            margin-bottom: 10px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+        .options-group label:hover {
+            background-color: #e2e6ea;
+            border-color: #adb5bd;
+        }
+        .options-group input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        /* --- Submission and Feedback Styling --- */
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s;
+        }
+        .submit-btn:hover {
+            background-color: #0056b3;
+        }
+        .submit-btn:disabled {
+            background-color: #adb5bd;
+            cursor: not-allowed;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.95em;
+            border-left: 4px solid;
+            display: none; /* Initially hidden */
+        }
+        .correct {
+            background-color: #d4edda;
+            color: #155724;
+            border-color: #28a745;
+        }
+        .incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-color: #dc3545;
+        }
+        .feedback strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🚀 HTML Fundamentals Master Quiz</h1>
+        <p style="text-align: center; margin-bottom: 25px; color: #555;">Select an answer for each question and click 'Submit' to get instant feedback and explanation.</p>
+
+        <form id="quizForm">
+            <h2>Section 1: Core HTML Tags and Structure</h2>
+            <div id="q1" class="question-card">
+                <p class="question-text">1. What is the main role of the &lt;html&gt; tag in an HTML document?</p>
+                <div class="options-group">
+                    <label><input type="radio" name="q1" value="A"> A. It holds all the page's visible content.</label>
+                    <label><input type="radio" name="q1" value="B"> B. It contains the metadata and external links.</label>
+                    <label><input type="radio" name="q1" value="C"> C. It acts as the root or starting point of the entire web page structure.</label>
+                    <label><input type="radio" name="q1" value="D"> D. It declares the HTML version used.</label>
+                </div>
+                <button type="button" class="submit-btn" data-qid="q1">Submit Answer</button>
+                <div class="feedback" id="feedback-q1"></div>
+            </div>
+
+            <div id="q2" class="question-card">
+                <p class="question-text">2. Which element is dedicated to holding metadata and links to external files (like CSS or JavaScript) within an HTML page?</p>
+                <div class="options-group">
+                    <label><input type="radio" name="q2" value="A"> A. &lt;body&gt;</label>
+                    <label><input type="radio" name="q2" value="B"> B. &lt;header&gt;</label>
+                    <label><input type="radio" name="q2" value="C"> C. &lt;head&gt;</label>
+                    <label><input type="radio" name="q2" value="D"> D. &lt;footer&gt;</label>
+                </div>
+                <button type="button" class="submit-btn" data-qid="q2">Submit Answer</button>
+                <div class="feedback" id="feedback-q2"></div>
+            </div>
+
+            <div id="q3" class="question-card">
+                <p class="question-text">3. The `lang` attribute in the &lt;html&gt; tag is specifically mentioned as being crucial for which reason?</p>
+                <div class="options-group">
+                    <label><input type="radio" name="q3" value="A"> A. To dictate the text direction (LTR or RTL).</label>
+                    <label><input type="radio" name="q3" value="B"> B. To define the character set (e.g., UTF-8).</label>
+                    <label><input type="radio" name="q3" value="C"> C. To enable accessibility tools, such as screen readers, for users who are blind.</label>
+                    <label><input type="radio" name="q3" value="D"> D. To define the default font style.</label>
+                </div>
+                <button type="button" class="submit-btn" data-qid="q3">Submit Answer</button>
+                <div class="feedback" id="feedback-q3"></div>
+            </div>
+
+            <div id="q4" class="question-card">
+                <p class="question-text">4. Which HTML tag sets the text that appears on the browser tab?</p>
+                <div class="options-group">
+                    <label><input type="radio" name="q4" value="A"> A. &lt;header&gt;</label>
+                    <label><input type="radio" name="q4" value="B"> B. &lt;title&gt;</label>
+                    <label><input type="radio" name="q4" value="C"> C. &lt;meta&gt;</label>
+                    <label><input type="radio" name="q4" value="D"> D. &lt;h1&gt;</label>
+                </div>
+                <button type="button" class="submit-btn" data-qid="q4">Submit Answer</button>
+                <div class="feedback" id="feedback-q4"></div>
+            </div>
+
+            <div id="q5" class="question-card">
+                <p class="question-text">5. Which attribute within the &lt;meta&gt; tag is used to specify the character encoding standard, often set to UTF-8?</p>
+                <div class="options-group">
+                    <label><input type="radio" name="q5" value="A"> A. `name`</label>
+                    <label><input type="radio" name="q5" value="B"> B. `viewport`</label>
+                    <label><input type="radio" name="q5" value="C"> C. `dir`</label>
+                    <label><input type="radio" name="q5" value="D"> D. `charset`</label>
+                </div>
+                <button type="button" class="submit-btn" data-qid="q5">Submit Answer</button>
+                <div class="feedback" id="feedback-q5"></div>
+            </div>
+
+            <div id="q6" class="question-card">
+                <p class="question-text">6. Which of the following is an example of a self-closing tag (where content cannot be nested inside it)?</p>
+                <div class="options-group">
+                    <label><input type="radio" name="q6" value="A"> A. &lt;a&gt; (Anchor Tag)</label>
+                    <label><input type="radio" name="q6" value="B"> B. &lt;p&gt; (Paragraph Tag)</label>
+                    <label><input type="radio" name="q6" value="C"> C. &lt;h1&gt; (Heading Tag)</label>
+                    <label><input type="radio" name="q6" value="D"> D. &lt;img&gt; (Image Tag)</label>
+                </div>
+                <button type="button" class="submit-btn" data-qid="q6">Submit Answer</button>
+                <div class="feedback" id="feedback-q6"></div>
+            </div>
+
+            <div id="q7" class="question-card">
+                <p class="question-text">7. The HTML Boilerplate is generated in VS Code using which recommended shortcut?</p>
+                <div class="options-group">
+                    <label><input type="radio" name="q7" value="A"> A. Typing `html` and selecting `html:5`.</label>
+                    <label><input type="radio" name="q7" value="B"> B. Typing `&lt;boilerplate&gt;`.</label>
+                    <label><input type="radio" name="q7" value="C"> C. Typing `html:` and pressing Tab.</label>
+                    <label><input type="radio" name="q7" value="D"> D. Typing `!` (exclamation mark) and pressing Enter.</label>
+                </div>
+                <button type="button" class="submit-btn" data-qid="q7">Submit Answer</button>
+                <div class="feedback" id="feedback-q7"></div>
+            </div>
+
+            <div id="q8" class="question-card">
+                <p class="question-text">8. When combining elements to create a functioning component like a pop-up, what role does HTML primarily play?</p>
+                <div class="options-group">
+                    <label><input type="radio" name="q8" value="A"> A. Functionality (handling the click action).</label>
+                    <label><input type="radio" name="q8" value="B"> B. Visual appearance (styles and layout).</label>
+                    <label><input type="radio" name="q8" value="C"> C. Creating the structure.</label>
+                    <label><input type="radio" name="q8" value="D"> D. Running the browser's native alert feature.</label>
+                </div>
+                <button type="button" class="submit-btn" data-qid="q8">Submit Answer</button>
+                <div class="feedback" id="feedback-q8"></div>
+            </div>
+
+            <h2>Section 2: File Management and Linking</h2>
+            <div id="q9" class="question-card">
+                <p class="question-text">9. When linking to another file (e.g., linking a CSS file or another HTML page), why is using a relative path considered best practice?</p>
+                <div class="options-group">
+                    <label><input type="radio" name="q9" value="A"> A. Relative paths are shorter than complete paths.</label>
+                    <label><input type="radio" name="q9" value="B"> B. Complete paths are tied to a specific local system (like C:/Users/...), and the links will break when deployed to a web server.</label>
+                    <label><input type="radio" name="q9" value="C"> C. Relative paths load faster in the browser.</label>
+                    <label><input type="radio" name="q9" value="D"> D. Complete paths cannot be tracked by Version Control Systems.</label>
+                </div>
+                <button type="button" class="submit-btn" data-qid="q9">Submit Answer</button>
+                <div class="feedback" id="feedback-q9"></div>
+            </div>
+
+            <div id="q10" class="question-card">
+                <p class="question-text">10. If the current HTML file is in the same folder as a subdirectory named `utils`, and you want to link to `aboutus.html` which is inside `utils/`, what is the correct relative path structure?</p>
+                <div class="options-group">
+                    <label><input type="radio" name="q10" value="A"> A. `../aboutus.html`</label>
+                    <label><input type="radio" name="q10" value="B"> B. `/utils/aboutus.html`</label>
+                    <label><input type="radio" name="q10" value="C"> C. `utils/`</label>
+                    <label><input type="radio" name="q10" value="D"> D. `utils/aboutus.html`</label>
+                </div>
+                <button type="button" class="submit-btn" data-qid="q10">Submit Answer</button>
+                <div class="feedback" id="feedback-q10"></div>
+            </div>
+
+            <div id="q11" class="question-card">
+                <p class="question-text">11. What term is used to describe a starting point in a file system, often represented by the hard drive or C: drive?</p>
+                <div class="options-group">
+                    <label><input type="radio" name="q11" value="A"> A. Directory</label>
+                    <label><input type="radio" name="q11" value="B"> B. Root (or Volume)</label>
+                    <label><input type="radio" name="q11" value="C"> C. Path</label>
+                    <label><input type="radio" name="q11" value="D"> D. Anchor</label>
+                </div>
+                <button type="button" class="submit-btn" data-qid="q11">Submit Answer</button>
+                <div class="feedback" id="feedback-q11"></div>
+            </div>
+
+            <div id="q12" class="question-card">
+                <p class="question-text">12. In the context of file linking, which method of copying the file location generates the path starting from the system's parent directory (e.g., C:/Users/...)?</p>
+                <div class="options-group">
+                    <label><input type="radio" name="q12" value="A"> A. Copy Relative Path</label>
+                    <label><input type="radio" name="q12" value="B"> B. Copy Path</label>
+                    <label><input type="radio" name="q12" value="C"> C. Copy File Name</label>
+                    <label><input type="radio" name="q12" value="D"> D. Copy Link</label>
+                </div>
+                <button type="button" class="submit-btn" data-qid="q12">Submit Answer</button>
+                <div class="feedback" id="feedback-q12"></div>
+            </div>
+
+            <div id="q13" class="question-card">
+                <p class="question-text">13. What is the small website logo that appears on the browser tab, linked via the &lt;link&gt; tag with `rel="icon"`?</p>
+                <div class="options-group">
+                    <label><input type="radio" name="q13" value="A"> A. Placeholder</label>
+                    <label><input type="radio" name="q13" value="B"> B. Title Icon</label>
+                    <label><input type="radio" name="q13" value="C"> C. Header Image</label>
+                    <label><input type="radio" name="q13" value="D"> D. Favicon</label>
+                </div>
+                <button type="button" class="submit-btn" data-qid="q13">Submit Answer</button>
+                <div class="feedback" id="feedback-q13"></div>
+            </div>
+
+            <h2>Section 3: CSS Implementation and Precedence</h2>
+            <div id="q14" class="question-card">
+                <p class="question-text">14. What does CSS stand for?</p>
+                <div class="options-group">
+                    <label><input type="radio" name="q14" value="A"> A. Content Styling Script</label>
+                    <label><input type="radio" name="q14" value="B"> B. Cascading Style Sheets</label>
+                    <label><input type="radio" name="q14" value="C"> C. Code Syntax Standard</label>
+                    <label><input type="radio" name="q14" value="D"> D. Creative Style System</label>
+                </div>
+                <button type="button" class="submit-btn" data-qid="q14">Submit Answer</button>
+                <div class="feedback" id="feedback-q14"></div>
+            </div>
+
+            <div id="q15" class="question-card">
+                <p class="question-text">15. What are the three primary methods for adding CSS to an HTML document?</p>
+                <div class="options-group">
+                    <label><input type="radio" name="q15" value="A"> A. Internal, External, Block</label>
+                    <label><input type="radio" name="q15" value="B"> B. Inline, Block, Global</label>
+                    <label><input type="radio" name="q15" value="C"> C. External, Internal, Inline</label>
+                    <label><input type="radio" name="q15" value="D"> D. Head, Body, Footer</label>
+                </div>
+                <button type="button" class="submit-btn" data-qid="q15">Submit Answer</button>
+                <div class="feedback" id="feedback-q15"></div>
+            </div>
+
+            <div id="q16" class="question-card">
+                <p class="question-text">16. If a developer uses a &lt;style&gt; tag within the &lt;head&gt; section of an HTML document to apply styles, this is known as:</p>
+                <div class="options-group">
+                    <label><input type="radio" name="q16" value="A"> A. External CSS</label>
+                    <label><input type="radio" name="q16" value="B"> B. Internal CSS</label>
+                    <label><input type="radio" name="q16" value="C"> C. Inline CSS</label>
+                    <label><input type="radio" name="q16" value="D"> D. Global CSS</label>
+                </div>
+                <button type="button" class="submit-btn" data-qid="q16">Submit Answer</button>
+                <div class="feedback" id="feedback-q16"></div>
+            </div>
+
+            <div id="q17" class="question-card">
+                <p class="question-text">17. According to CSS precedence rules (like the BODMAS rule), which style definition has the highest priority and will override all others?</p>
+                <div class="options-group">
+                    <label><input type="radio" name="q17" value="A"> A. Inline CSS (applied first)</label>
+                    <label><input type="radio" name="q17" value="B"> B. Internal CSS (applied next)</label>
+                    <label><input type="radio" name="q17" value="C"> C. External CSS (applied last)</label>
+                    <label><input type="radio" name="q17" value="D"> D. Styles are merged based on location.</label>
+                </div>
+                <button type="button" class="submit-btn" data-qid="q17">Submit Answer</button>
+                <div class="feedback" id="feedback-q17"></div>
+            </div>
+
+            <div id="q18" class="question-card">
+                <p class="question-text">18. What is the major benefit of using External CSS?</p>
+                <div class="options-group">
+                    <label><input type="radio" name="q18" value="A"> A. It has the highest precedence.</label>
+                    <label><input type="radio" name="q18" value="B"> B. It allows styles to be written directly on the HTML element.</label>
+                    <label><input type="radio" name="q18" value="C"> C. It promotes standardization and allows a separate person to develop or work on the CSS file.</label>
+                    <label><input type="radio" name="q18" value="D"> D. It simplifies the file structure by putting everything in one place.</label>
+                </div>
+                <button type="button" class="submit-btn" data-qid="q18">Submit Answer</button>
+                <div class="feedback" id="feedback-q18"></div>
+            </div>
+
+            <div id="q19" class="question-card">
+                <p class="question-text">19. Which symbol is used in CSS to target an element based on its unique ID?</p>
+                <div class="options-group">
+                    <label><input type="radio" name="q19" value="A"> A. Dot (`.`)</label>
+                    <label><input type="radio" name="q19" value="B"> B. Colon (`:`)</label>
+                    <label><input type="radio" name="q19" value="C"> C. Asterisk (`*`)</label>
+                    <label><input type="radio" name="q19" value="D"> D. Hash (`#`)</label>
+                </div>
+                <button type="button" class="submit-btn" data-qid="q19">Submit Answer</button>
+                <div class="feedback" id="feedback-q19"></div>
+            </div>
+
+            <div id="q20" class="question-card">
+                <p class="question-text">20. CSS selectors are described as highly important because their selection logic is also used in which other core web technology?</p>
+                <div class="options-group">
+                    <label><input type="radio" name="q20" value="A"> A. HTML structure definition.</label>
+                    <label><input type="radio" name="q20" value="B"> B. Server-side database queries.</label>
+                    <label><input type="radio" name="q20" value="C"> C. JavaScript for manipulating elements.</label>
+                    <label><input type="radio" name="q20" value="D"> D. Back-end frameworks like Python.</label>
+                </div>
+                <button type="button" class="submit-btn" data-qid="q20">Submit Answer</button>
+                <div class="feedback" id="feedback-q20"></div>
+            </div>
+
+            <div id="q21" class="question-card">
+                <p class="question-text">21. What tool is considered crucial for a front-end developer, allowing them to inspect elements, edit CSS values instantly, and execute JavaScript commands?</p>
+                <div class="options-group">
+                    <label><input type="radio" name="q21" value="A"> A. VS Code Editor</label>
+                    <label><input type="radio" name="q21" value="B"> B. Git Bash Terminal</label>
+                    <label><input type="radio" name="q21" value="C"> C. Browser Developer Tools (Console/Styles tab)</label>
+                    <label><input type="radio" name="q21" value="D"> D. npm package manager</label>
+                </div>
+                <button type="button" class="submit-btn" data-qid="q21">Submit Answer</button>
+                <div class="feedback" id="feedback-q21"></div>
+            </div>
+
+            <div id="q22" class="question-card">
+                <p class="question-text">22. What are the current standard versions for HTML, CSS, and JavaScript being taught in the course?</p>
+                <div class="options-group">
+                    <label><input type="radio" name="q22" value="A"> A. HTML 4, CSS 3, JavaScript ES5</label>
+                    <label><input type="radio" name="q22" value="B"> B. HTML 5, CSS 3, JavaScript ES6 (ECMAScript)</label>
+                    <label><input type="radio" name="q22" value="C"> C. HTML 5, CSS 2, JavaScript ES6</label>
+                    <label><input type="radio" name="q22" value="D"> D. HTML 5, CSS 3, JavaScript ES7</label>
+                </div>
+                <button type="button" class="submit-btn" data-qid="q22">Submit Answer</button>
+                <div class="feedback" id="feedback-q22"></div>
+            </div>
+
+            <h2>Section 4: Version Control and Logistics</h2>
+            <div id="q23" class="question-card">
+                <p class="question-text">23. Which entity is responsible for tracking and controlling versions locally on a developer's computer?</p>
+                <div class="options-group">
+                    <label><input type="radio" name="q23" value="A"> A. GitHub</label>
+                    <label><input type="radio" name="q23" value="B"> B. Git</label>
+                    <label><input type="radio" name="q23" value="C"> C. Bitbucket</label>
+                    <label><input type="radio" name="q23" value="D"> D. VS Code</label>
+                </div>
+                <button type="button" class="submit-btn" data-qid="q23">Submit Answer</button>
+                <div class="feedback" id="feedback-q23"></div>
+            </div>
+
+            <div id="q24" class="question-card">
+                <p class="question-text">24. If a developer logs into GitHub using Google authentication, why might they need to use a Personal Access Token to link their local repository?</p>
+                <div class="options-group">
+                    <label><input type="radio" name="q24" value="A"> A. The token provides a faster internet connection.</label>
+                    <label><input type="radio" name="q24" value="B"> B. Google authentication uses a JWD token, which prevents the username/password from being added directly for remote repository enablement.</label>
+                    <label><input type="radio" name="q24" value="C"> C. Tokens offer advanced branching capabilities.</label>
+                    <label><input type="radio" name="q24" value="D"> D. Tokens are permanent and never expire.</label>
+                </div>
+                <button type="button" class="submit-btn" data-qid="q24">Submit Answer</button>
+                <div class="feedback" id="feedback-q24"></div>
+            </div>
+
+            <div id="q25" class="question-card">
+                <p class="question-text">25. The core concept of Version Control (VCS) provides what major advantage to a developer?</p>
+                <div class="options-group">
+                    <label><input type="radio" name="q25" value="A"> A. It ensures the code is always perfectly formatted.</label>
+                    <label><input type="radio" name="q25" value="B"> B. It manages dependencies automatically.</label>
+                    <label><input type="radio" name="q25" value="C"> C. It allows the developer to save checkpoints and instantly revert back to a previous, stable version.</label>
+                    <label><input type="radio" name="q25" value="D"> D. It speeds up code execution time.</label>
+                </div>
+                <button type="button" class="submit-btn" data-qid="q25">Submit Answer</button>
+                <div class="feedback" id="feedback-q25"></div>
+            </div>
+
+            <div id="q26" class="question-card">
+                <p class="question-text">26. What is the mandatory homework task given related to Version Control Systems?</p>
+                <div class="options-group">
+                    <label><input type="radio" name="q26" value="A"> A. Creating and pushing code to five repositories.</label>
+                    <label><input type="radio" name="q26" value="B"> B. Completing a challenge requiring 100 commits.</label>
+                    <label><input type="radio" name="q26" value="C"> C. Completing the GitHub course (4 modules).</label>
+                    <label><input type="radio" name="q26" value="D"> D. Installing the latest version of Git Bash.</label>
+                </div>
+                <button type="button" class="submit-btn" data-qid="q26">Submit Answer</button>
+                <div class="feedback" id="feedback-q26"></div>
+            </div>
+
+            <div id="q27" class="question-card">
+                <p class="question-text">27. If students are preoccupied with upcoming semester exams, the class duration will be reduced to what length to provide them with more study buffer time?</p>
+                <div class="options-group">
+                    <label><input type="radio" name="q27" value="A"> A. 60 minutes</label>
+                    <label><input type="radio" name="q27" value="B"> B. 50 minutes</label>
+                    <label><input type="radio" name="q27" value="C"> C. 45 minutes</label>
+                    <label><input type="radio" name="q27" value="D"> D. 30 minutes</label>
+                </div>
+                <button type="button" class="submit-btn" data-qid="q27">Submit Answer</button>
+                <div class="feedback" id="feedback-q27"></div>
+            </div>
+
+            <div id="q28" class="question-card">
+                <p class="question-text">28. The planned job search portal startup idea aims to solve a key issue by providing what type of job verification?</p>
+                <div class="options-group">
+                    <label><input type="radio" name="q28" value="A"> A. AI-based prediction.</label>
+                    <label><input type="radio" name="q28" value="B"> B. Automated scraping and listing.</label>
+                    <label><input type="radio" name="q28" value="C"> C. Peer-reviewed listings.</label>
+                    <label><input type="radio" name="q28" value="D"> D. Manual verification of fresher job postings (sourced from LinkedIn and other portals) to ensure authenticity.</label>
+                </div>
+                <button type="button" class="submit-btn" data-qid="q28">Submit Answer</button>
+                <div class="feedback" id="feedback-q28"></div>
+            </div>
+
+            <div id="q29" class="question-card">
+                <p class="question-text">29. What type of technical file holds data about the project, often containing metadata and linking information (such as the favicon link)?</p>
+                <div class="options-group">
+                    <label><input type="radio" name="q29" value="A"> A. `.css` file</label>
+                    <label><input type="radio" name="q29" value="B"> B. `.js` file</label>
+                    <label><input type="radio" name="q29" value="C"> C. Manifest file (or similar metadata in the &lt;head&gt;)</label>
+                    <label><input type="radio" name="q29" value="D"> D. Log file</label>
+                </div>
+                <button type="button" class="submit-btn" data-qid="q29">Submit Answer</button>
+                <div class="feedback" id="feedback-q29"></div>
+            </div>
+
+            <div id="q30" class="question-card">
+                <p class="question-text">30. In the layered structure of HTML, how is JavaScript primarily used?</p>
+                <div class="options-group">
+                    <label><input type="radio" name="q30" value="A"> A. To define the page's appearance.</label>
+                    <label><input type="radio" name="q30" value="B"> B. To provide the foundational structure.</label>
+                    <label><input type="radio" name="q30" value="C"> C. To implement functionality and interactivity (the "heart and soul" of web development).</label>
+                    <label><input type="radio" name="q30" value="D"> D. To secure the website from external attacks.</label>
+                </div>
+                <button type="button" class="submit-btn" data-qid="q30">Submit Answer</button>
+                <div class="feedback" id="feedback-q30"></div>
+            </div>
+
+            <h2 style="text-align: center; margin-bottom: 50px;"><a href="#" onclick="calculateTotalScore(event)" style="color: #dc3545; text-decoration: none;">Calculate Final Score</a></h2>
+            <div id="finalScore" class="question-card" style="display: none; text-align: center; border-left: 5px solid #dc3545;">
+                <p class="question-text" style="font-size: 1.5em; color: #dc3545;">Your Final Score: <span id="scoreValue" style="font-size: 2em; font-weight: bold;"></span> / 30</p>
+            </div>
+            
+        </form>
+
+    </div>
+
+    <script>
+        // Quiz Data: Correct Answers and Explanations
+        const quizData = {
+            q1: { answer: 'C', explanation: 'The <html> tag is the **root element**, encompassing the entire document and establishing it as an HTML page.' },
+            q2: { answer: 'C', explanation: 'The **<head>** element is the container for metadata (data about the HTML document), which includes links to CSS and JavaScript files, and the page title.' },
+            q3: { answer: 'C', explanation: 'The `lang` attribute (e.g., `lang="en"`) is essential for **accessibility**, allowing screen readers and other assistive technologies to correctly pronounce the content.' },
+            q4: { answer: 'B', explanation: 'The **<title>** tag, placed inside <head>, sets the text that appears in the browser tab or window title bar.' },
+            q5: { answer: 'D', explanation: 'The **`charset`** attribute in the `<meta>` tag, typically set to `UTF-8`, defines the character encoding for the document.' },
+            q6: { answer: 'D', explanation: 'The **<img>** tag is a self-closing (or void) tag, meaning it does not require a closing tag (`</img>`) and cannot have content nested inside it.' },
+            q7: { answer: 'D', explanation: 'Typing **`!` and pressing Enter** is the most common and fastest Emmet shortcut in VS Code to generate the standard HTML boilerplate.' },
+            q8: { answer: 'C', explanation: 'HTML’s primary role is to provide the **structure** (the skeleton) for all web content, while CSS handles appearance and JavaScript handles functionality.' },
+            q9: { answer: 'B', explanation: 'Complete (or absolute) paths are specific to a local drive, and will **break** when the files are moved to a web server (deployed).' },
+            q10: { answer: 'D', explanation: 'A relative path links **from the current file** to the target. If `aboutus.html` is inside a folder named `utils` in the current directory, the path is `utils/aboutus.html`.' },
+            q11: { answer: 'B', explanation: 'The **Root (or Volume)** is the starting point of a file system hierarchy (e.g., `/` on Unix/Linux systems or `C:` on Windows).' },
+            q12: { answer: 'B', explanation: '**Copy Path** (or Copy Absolute Path) generates the full, system-dependent path, which should be avoided for linking on a web server.' },
+            q13: { answer: 'D', explanation: 'The small icon on the browser tab is called a **Favicon** (short for favorites icon), and it is linked using `<link rel="icon">`.' },
+            q14: { answer: 'B', explanation: 'CSS stands for **Cascading Style Sheets**.' },
+            q15: { answer: 'C', explanation: 'The three methods, in increasing order of precedence, are **External, Internal, and Inline** CSS.' },
+            q16: { answer: 'B', explanation: 'CSS inside the `<style>` tags within the `<head>` section is called **Internal CSS**.' },
+            q17: { answer: 'A', explanation: '**Inline CSS** (styles applied directly to the HTML tag using the `style` attribute) has the highest precedence and will generally override internal and external styles.' },
+            q18: { answer: 'C', explanation: 'External CSS allows **separation of concerns** (structure vs. style) and promotes standardization across multiple pages.' },
+            q19: { answer: 'D', explanation: 'The **Hash (`#`)** symbol is used to select an element by its unique ID (e.g., `#my-element`). The dot (`.`) is used for class names.' },
+            q20: { answer: 'C', explanation: 'The same CSS selector logic is used extensively in **JavaScript** to select and manipulate elements on the page via the Document Object Model (DOM).' },
+            q21: { answer: 'C', explanation: 'The **Browser Developer Tools** are indispensable for debugging, inspecting the DOM, editing styles on the fly, and running JavaScript commands.' },
+            q22: { answer: 'B', explanation: 'The current standards are **HTML 5, CSS 3, and JavaScript ES6** (or later versions like ES2020+), with ES6 marking a major feature update.' },
+            q23: { answer: 'B', explanation: '**Git** is the local, distributed version control system. GitHub is the cloud platform for hosting remote Git repositories.' },
+            q24: { answer: 'B', explanation: 'Due to security restrictions with third-party authentication (like Google), Git on the command line often requires a **Personal Access Token** instead of the user\'s actual password.' },
+            q25: { answer: 'C', explanation: 'The core value of VCS is creating **checkpoints (commits)**, enabling developers to safely revert or compare versions.' },
+            q26: { answer: 'C', explanation: 'This is a logistics question specific to the course context. The mandatory task is often the completion of the official **GitHub Learning Lab course modules**.' },
+            q27: { answer: 'C', explanation: 'This is a logistics question specific to the course context. The class duration is reduced to **45 minutes** to help students manage their time for exams.' },
+            q28: { answer: 'D', explanation: 'This is a logistics question specific to the startup idea. The unique value proposition is the **manual verification of fresher job postings** to ensure they are authentic.' },
+            q29: { answer: 'C', explanation: 'A **Manifest file** (or similar metadata in the `<head>`) contains crucial data about the project, like the web app name, icons (favicon), and theme colors.' },
+            q30: { answer: 'C', explanation: 'JavaScript is responsible for the **functionality and interactivity** of the page (the "behavior" layer), working with the structure (HTML) and style (CSS).' }
+        };
+
+        const submitButtons = document.querySelectorAll('.submit-btn');
+
+        submitButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const questionId = this.getAttribute('data-qid');
+                checkAnswer(questionId);
+            });
+        });
+
+        function checkAnswer(questionId) {
+            const selectedOption = document.querySelector(`input[name="${questionId}"]:checked`);
+            const feedbackDiv = document.getElementById(`feedback-${questionId}`);
+            const submitButton = document.querySelector(`.submit-btn[data-qid="${questionId}"]`);
+            const questionElement = document.getElementById(questionId);
+            const correctAnswer = quizData[questionId].answer;
+            const explanation = quizData[questionId].explanation;
+
+            // 1. Check if an answer is selected
+            if (!selectedOption) {
+                feedbackDiv.style.display = 'block';
+                feedbackDiv.className = 'feedback incorrect';
+                feedbackDiv.innerHTML = '<strong>⚠️ Please select an answer before submitting.</strong>';
+                return;
+            }
+
+            // 2. Disable the radio buttons and the submit button
+            document.querySelectorAll(`input[name="${questionId}"]`).forEach(radio => {
+                radio.disabled = true;
+            });
+            submitButton.disabled = true;
+
+            // 3. Provide feedback
+            if (selectedOption.value === correctAnswer) {
+                feedbackDiv.className = 'feedback correct';
+                feedbackDiv.innerHTML = `<strong>✅ Correct Answer! (${correctAnswer})</strong><p>${explanation}</p>`;
+            } else {
+                feedbackDiv.className = 'feedback incorrect';
+                feedbackDiv.innerHTML = `<strong>❌ Incorrect Answer.</strong><p>The correct answer is **${correctAnswer}**.</p><p><strong>Explanation:</strong> ${explanation}</p>`;
+            }
+
+            // 4. Show the feedback
+            feedbackDiv.style.display = 'block';
+            
+            // 5. Scroll to the feedback
+            questionElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function calculateTotalScore(event) {
+            event.preventDefault(); // Stop the link from jumping to the top of the page
+            let score = 0;
+            const totalQuestions = Object.keys(quizData).length;
+
+            // Ensure all questions have been submitted (for score integrity)
+            let allSubmitted = true;
+            for (const qid in quizData) {
+                const submitButton = document.querySelector(`.submit-btn[data-qid="${qid}"]`);
+                if (!submitButton.disabled) {
+                    // Force-check an unsubmitted question (to get feedback, but keep score 0)
+                    checkAnswer(qid); 
+                    allSubmitted = false;
+                }
+            }
+
+            // Calculate the score from all questions
+            for (const qid in quizData) {
+                const selectedOption = document.querySelector(`input[name="${qid}"]:checked`);
+                if (selectedOption && selectedOption.value === quizData[qid].answer) {
+                    score++;
+                }
+            }
+            
+            // Display the final score
+            document.getElementById('scoreValue').textContent = score;
+            document.getElementById('finalScore').style.display = 'block';
+            document.getElementById('finalScore').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            
+            if (!allSubmitted) {
+                 alert("Note: Some questions were automatically submitted when calculating the final score. Please review the individual feedback for all questions.");
+            }
+        }
+    </script>
+</body>
+</html>
